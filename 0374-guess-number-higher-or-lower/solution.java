@@ -12,20 +12,20 @@ public class Solution extends GuessGame {
 
         int left = 1;
         int right = n;
-        int result = 0;
 
         while(left <= right){
-            int mid = left + (right - left)/2;
-            result = guess(mid);
 
-            if(result == 0){
-                return mid;
-            }else if(result == -1){
+            int mid = left + (right - left)/2;
+            int result = guess(mid);
+
+            if(result == -1){
                 right = mid - 1;
-            }else {
+            }else if(result == 1){
                 left = mid + 1;
+            }else{
+                return mid;
             }
         }
-        return result;
+    return -1;
     }
 }
