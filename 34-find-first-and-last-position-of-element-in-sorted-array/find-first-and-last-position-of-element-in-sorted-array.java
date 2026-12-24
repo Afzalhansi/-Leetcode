@@ -3,12 +3,12 @@ class Solution {
 
         int left = 0;
         int right = nums.length - 1;
-        int ans = -1;
         int first = -1;
         int last = -1;
 
+
         while(left <= right){
-            int mid = left + (right - left) /2;
+            int mid = left + (right - left) / 2;
             if(nums[mid] == target){
                 first = mid;
                 right = mid - 1;
@@ -17,12 +17,11 @@ class Solution {
             }else {
                 right = mid - 1;
             }
-        } 
-
+        }
         left = 0;
         right = nums.length - 1;
         while(left <= right){
-            int mid = left + (right-left)/2;
+            int mid = left + (right - left) / 2;
             if(nums[mid] == target){
                 last = mid;
                 left = mid + 1;
@@ -32,6 +31,7 @@ class Solution {
                 right = mid - 1;
             }
         }
+
         return new int[]{first, last};
     }
 }
